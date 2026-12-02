@@ -145,6 +145,7 @@
             │   ├── ARCHITECTURE.md
             │   ├── UI-CONTEXT.md
             │   ├── CODING-STANDARDS.md
+            │   ├── TESTING.md
             │   ├── AI-WORKFLOW-RULES.md
             │   ├── PROGRESS.md
             │   └── DECISIONS.md
@@ -235,6 +236,15 @@
 </div>
 
 <div class="card">
+  <h3>TESTING.md</h3>
+  <dl>
+    <dt>Holds</dt><dd>The root rule (test each behaviour once, at the lowest level that can see it), what is always tested and what is left untested, what to do per kind of bug, the test levels and their tools, where fakes stop, end to end scope, spec tags, worked examples and a review checklist.</dd>
+    <dt>Why it exists</dt><dd>Without it the agent either skips tests or writes the same check at every level. Each item in a spec's "Verify when done" checklist names its level from this file, so tests are planned with the spec.</dd>
+    <dt>Updated</dt><dd>When a test tool or level is added, and when review settles a case the guide did not cover (a new worked example).</dd>
+  </dl>
+</div>
+
+<div class="card">
   <h3>AI-WORKFLOW-RULES.md</h3>
   <dl>
     <dt>Holds</dt><dd>Development approach, scoping rules, the work in progress limit (1), when to split work, how the agent should work with me (explanation style, tools to prefer), handling missing requirements, protected files, the checklist before moving to the next unit.</dd>
@@ -255,7 +265,7 @@
 <div class="card">
   <h3>DECISIONS.md</h3>
   <dl>
-    <dt>Holds</dt><dd>Dated decisions with reasoning and what they supersede.</dd>
+    <dt>Holds</dt><dd>One dated entry per decision, newest first, with reasoning (including the options weighed) and what it supersedes.</dd>
     <dt>Why it exists</dt><dd>Keeps the <em>why</em> behind choices so the agent does not undo them, and keeps <code>PROGRESS.md</code> free of reasoning.</dd>
     <dt>Updated</dt><dd>Whenever a non-obvious decision is made.</dd>
   </dl>
@@ -325,7 +335,7 @@
       6. Existing only: check nothing useful is left behind, then delete the absorbed files after I confirm.<br>
       7. Verify: no stray placeholders, 100 - 150 lines per file, <code>make check</code> is real, at most one item in progress.<br>
       8. Hand over a summary and delete the tracker. It does not commit.</dd>
-    <dt>How it fills in</dt><dd>File by file, in dependency order: the private <code>goal.md</code> first (it shapes the options offered for everything after it), then PROJECT, ARCHITECTURE, UI-CONTEXT, CODING-STANDARDS, AI-WORKFLOW-RULES, AGENTS, Makefile, PROGRESS, DECISIONS, the build plan and first spec, then <code>local-docs/</code>. Only the parts of <code>goal.md</code> I clear are turned into agent guidance in committed files. Content that already exists is shown first, labelled with the file it came from, and I choose to use it, edit it or replace it. Otherwise it asks one question at a time, offers options with a recommendation, and lets me pick, answer freely, skip or defer. Skipped sections become Open Questions in <code>PROGRESS.md</code>.</dd>
+    <dt>How it fills in</dt><dd>File by file, in dependency order: the private <code>goal.md</code> first (it shapes the options offered for everything after it), then PROJECT, ARCHITECTURE, UI-CONTEXT, CODING-STANDARDS, TESTING, AI-WORKFLOW-RULES, AGENTS, Makefile, PROGRESS, DECISIONS, the build plan and first spec, then <code>local-docs/</code>. Only the parts of <code>goal.md</code> I clear are turned into agent guidance in committed files. Content that already exists is shown first, labelled with the file it came from, and I choose to use it, edit it or replace it. Otherwise it asks one question at a time, offers options with a recommendation, and lets me pick, answer freely, skip or defer. Skipped sections become Open Questions in <code>PROGRESS.md</code>.</dd>
     <dt>Why it exists</dt><dd>The same steps every time, I make the decisions instead of staring at blank templates, and an existing project keeps its knowledge instead of losing it. <code>SECTIONS.md</code> holds the questions per file. <code>EXISTING.md</code> holds where old content goes and the delete-or-keep rules. Each is read only when needed.</dd>
     <dt>Where it lives</dt><dd>In the <code>project-foundation</code> plugin, installed from the <code>paula-tools</code> marketplace, so it is available in every project. It reads the templates from the plugin's own <code>templates/</code> folder (<code>${CLAUDE_PLUGIN_ROOT}/templates</code>, set at the top of <code>SKILL.md</code>). The skill and the templates live in the same repo, so a template change and the skill change go in one commit.</dd>
   </dl>

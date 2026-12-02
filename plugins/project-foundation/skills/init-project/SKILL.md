@@ -118,14 +118,15 @@ Work in this order, because each file builds on the ones before it:
 3. `context/ARCHITECTURE.md`
 4. `context/UI-CONTEXT.md`
 5. `context/CODING-STANDARDS.md`
-6. `context/AI-WORKFLOW-RULES.md`
-7. `AGENTS.md`
-8. `Makefile`
-9. `context/PROGRESS.md`
-10. `context/DECISIONS.md`
-11. `context/specs/00-build-plan.md`, then the first spec
-12. `local-docs/setup.md`
-13. `local-docs/architecture.html`
+6. `context/TESTING.md`
+7. `context/AI-WORKFLOW-RULES.md`
+8. `AGENTS.md`
+9. `Makefile`
+10. `context/PROGRESS.md`
+11. `context/DECISIONS.md`
+12. `context/specs/00-build-plan.md`, then the first spec
+13. `local-docs/setup.md`
+14. `local-docs/architecture.html`
 
 ### The private goal
 
@@ -171,8 +172,9 @@ Done when: the user confirmed, the confirmed files and `.init-project-old/` are 
 1. Search the target for leftover `[` placeholders, leaving out `project-initialization.md`. Every hit is either a deferred item listed in Open Questions or a bug you fix.
 2. Run `wc -l` on each markdown template and report any outside 100 - 150.
 3. Check `Makefile`'s `check` target no longer exits with the stub failure, or that the user chose to defer it and it is logged.
-4. Check `context/PROGRESS.md` lists Next Steps in order, each with a Done when, and has at most one item In Progress.
-5. Check `git check-ignore local-docs/goal.md` prints the path, and that no committed file mentions `goal.md` or contains wording that is not in its "Cleared for Public Files" table.
+4. Check every test tool named in `context/TESTING.md` is either run by `make check` or logged in Open Questions as not installed yet.
+5. Check `context/PROGRESS.md` lists Next Steps in order, each with a Done when, and has at most one item In Progress.
+6. Check `git check-ignore local-docs/goal.md` prints the path, and that no committed file mentions `goal.md` or contains wording that is not in its "Cleared for Public Files" table.
 
 Done when: the checks pass or each exception is logged in Open Questions.
 

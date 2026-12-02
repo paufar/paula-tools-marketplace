@@ -56,6 +56,7 @@ Read what the task needs, not everything. Order when in doubt:
 | [context/ARCHITECTURE.md](context/ARCHITECTURE.md) | Stack, boundaries, storage, auth, invariants |
 | [context/UI-CONTEXT.md](context/UI-CONTEXT.md) | Theme, tokens, component conventions |
 | [context/CODING-STANDARDS.md](context/CODING-STANDARDS.md) | Implementation rules |
+| [context/TESTING.md](context/TESTING.md) | Whether a behaviour gets a test, and at which level |
 | [context/AI-WORKFLOW-RULES.md](context/AI-WORKFLOW-RULES.md) | Scoping, splitting work, verification |
 | [context/PROGRESS.md](context/PROGRESS.md) | Current state, task list, next steps |
 | [context/DECISIONS.md](context/DECISIONS.md) | Decisions made and why |

@@ -10,6 +10,7 @@ Rules for [SKILL.md](SKILL.md) steps 2, 5 and 6 in Existing mode.
 | Stack, folder structure, data model, storage, auth, invariants, design docs | `ARCHITECTURE.md`, `local-docs/architecture.html` |
 | Design system, colors, fonts, component notes, style guide | `UI-CONTEXT.md` |
 | Lint and style rules, code conventions, contributing guidelines about code | `CODING-STANDARDS.md` |
+| Test strategy, test conventions, QA checklists, CI test gates | `TESTING.md` |
 | How to work on the repo, PR and review process, agent instructions (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`) | `AI-WORKFLOW-RULES.md`, `AGENTS.md` |
 | TODO lists, roadmaps, changelogs of in-flight work, status notes | `PROGRESS.md` |
 | ADRs, "why we chose X" notes | `DECISIONS.md` (keep the original date and reasoning) |

@@ -1,6 +1,6 @@
 # Sections guide
 
-Discussion prompts for each file in [SKILL.md](SKILL.md) step 4. One question at a time. Offer options and a recommendation for each. Ground the options in what the user already said.
+Discussion prompts for each file in [SKILL.md](SKILL.md) step 5. One question at a time. Offer options and a recommendation for each. Ground the options in what the user already said.
 
 ## local-docs/goal.md
 
@@ -50,6 +50,18 @@ Skip this file when the project has no UI. Note that in the file's title section
 - **Styling, API routes, data and storage**: Rules that follow from the architecture. Draft them from ARCHITECTURE.md and let the user amend.
 - **File organization**: One line per folder, matching the system boundaries.
 
+## context/TESTING.md
+
+Keep the root rule, the level questions, the bug table's "What to do" column, the component test rules and the review checklist: they hold for any project. Fill the rest from ARCHITECTURE.md and PROJECT.md.
+
+- **Levels and tools**: Which test levels does the stack have (unit, integration, database, end to end)? Propose a tool per level from the stack decision, recommend one, and remove levels the project has no use for (no database, no UI). Include an option that fits a learning target from `goal.md`, and say it matches.
+- **Always tested**: Draft from the invariants, the auth and access model, and the external inputs. Ask what else would hurt most if it broke silently.
+- **The edge**: Which modules talk to outside services, which SDKs and framework runtime APIs get faked? Draft from the system boundaries.
+- **End to end scope**: Viewports, themes, global rules, any shared page-wide check, and where test data comes from (committed seed or per test).
+- **Spec tags**: Test-first or not, where `manual` checks happen, and who decides cases the guide does not cover.
+- **Worked examples**: Replace each example row with a behaviour from this project's features and core flow. Keep the "Leave out" rows that still apply.
+- Record the tool choices in `DECISIONS.md`. Test commands go into `Makefile`'s `check` later.
+
 ## context/AI-WORKFLOW-RULES.md
 
 - **Approach**: How they want the agent to work (spec-driven, increments, review points).
@@ -95,7 +107,7 @@ Skip this file when the project has no UI. Note that in the file's title section
 - **Design**: Layout and tokens from `UI-CONTEXT.md`.
 - **Implementation**: One sub-section per component or boundary.
 - **Dependencies**: Packages this unit adds.
-- **Verify when done**: A checklist of conditions.
+- **Verify when done**: A checklist of conditions, each tagged with its test level from `context/TESTING.md`, for example `(unit and e2e)` or `manual`.
 
 Ask whether to write further specs now or generate each just before its unit is built. Recommend just before.
 

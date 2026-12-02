@@ -2,6 +2,8 @@
 
 > Keep this file to 100 - 150 lines once filled in. Move detail into a linked doc rather than growing it.
 
+How tests are chosen and written lives in [TESTING.md](TESTING.md).
+
 ## General
 
 - [Principle — e.g. Keep modules small and single-purpose]
@@ -52,4 +54,4 @@
 - `[folder]/` — [What belongs here]
 - `[folder]/` — [What belongs here]
 - `[folder]/` — [What belongs here]
-- `[folder]/` — [What belongs here]s
+- `[folder]/` — [What belongs here]

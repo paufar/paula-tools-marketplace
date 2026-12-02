@@ -76,6 +76,7 @@ changes:
 - System architecture or boundaries
 - Storage model decisions
 - Code conventions or standards
+- Test levels, tools or the always-tested list (`TESTING.md`)
 - Feature scope
 - Local docs setup and architecture
 
@@ -83,7 +84,9 @@ changes:
 
 1. The current unit works end to end within its defined scope
 2. No invariant defined in `architecture.md` was violated
-3. `PROGRESS.md` reflects the completed work, and each item moved
+3. New behaviour has tests at the levels `TESTING.md` sets, and each
+   item in the spec's "Verify when done" checklist is tagged
+4. `PROGRESS.md` reflects the completed work, and each item moved
    to Done has its "Done when" condition verified with evidence
-4. Any new decision is logged in `DECISIONS.md`
-5. `make check` passes
+5. Any new decision is logged in `DECISIONS.md`
+6. `make check` passes

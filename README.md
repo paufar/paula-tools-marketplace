@@ -149,7 +149,7 @@ The first four skills are user-invoked only: the agent never runs them on its ow
 | `AGENTS.md` | yes | Entry point every agent reads first |
 | `CLAUDE.md` | yes | Pointer so Claude Code reads `AGENTS.md` |
 | `Makefile` | yes | `make check`, the single consistency command |
-| `context/*.md` | yes | Seven context docs: project, architecture, UI, standards, workflow rules, progress, decisions |
+| `context/*.md` | yes | Eight context docs: project, architecture, UI, standards, testing, workflow rules, progress, decisions |
 | `local-docs/goal.md` | no, gitignored, private | What I want to achieve for myself alongside the project. Only cleared parts reach committed files |
 | `local-docs/setup.md` | no, gitignored | Detailed setup reference for humans |
 | `local-docs/architecture.html` | no, gitignored | Illustrated reference, including every package, plugin and tool and why it is used |
@@ -202,6 +202,7 @@ setup and why each file exists.
             │   ├── PROJECT.md           ← Blank template
             │   ├── ARCHITECTURE.md      ← Blank template
             │   ├── CODING-STANDARDS.md  ← Blank template
+            │   ├── TESTING.md           ← What gets a test, and at which level
             │   ├── AI-WORKFLOW-RULES.md ← Blank template
             │   ├── UI-CONTEXT.md        ← Blank template
             │   ├── PROGRESS.md          ← Task tracker with a "Done when" per item
