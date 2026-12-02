@@ -86,6 +86,18 @@ next steps. Earlier summaries are kept, newest first. It is separate from
 `PROGRESS.md`, which records the project only, and it never edits that file.
 It never stages or commits, and warns if `tmp/` is not gitignored.
 
+A fifth skill, `/learning-tools:teach-me`
+(`plugins/learning-tools/skills/teach-me/`), teaches me any topic as a
+short beginner course. It asks why I want to learn it and what I already
+know, proposes a plan of 15-minute lessons with one core idea each, and
+after I confirm it builds one self-contained HTML lesson at a time: a
+plain explanation with one analogy, a simulator of the mechanism with
+challenges, a quiz, and numbered references to official sources. It tests
+each page in a headless browser, then opens it and waits for my questions.
+Courses live in `~/learning/`, outside any repo, with shared styles and
+scripts in `~/learning/assets/`. `LESSON.md` in the skill specifies what
+every lesson page must hold.
+
 ## Installing the plugins
 
 This repo is a Claude Code plugin marketplace named `paula-tools`, with
@@ -94,7 +106,7 @@ four plugins:
 | Plugin | Skills |
 | ------ | ------ |
 | `project-foundation` | `/project-foundation:init-project`, `/project-foundation:test-me`, and the `templates/` they use |
-| `learning-tools` | `/learning-tools:interview-prep`, `/learning-tools:close-session` |
+| `learning-tools` | `/learning-tools:teach-me`, `/learning-tools:interview-prep`, `/learning-tools:close-session` |
 | `nitpicker` | `/nitpicker:nitpicker`, `/nitpicker:no-loose-ends` |
 | `thoughtful-writing` | `/thoughtful-writing:thoughtful-writing-editor` |
 
@@ -122,6 +134,7 @@ The repo is the only copy of these skills. Do not also keep them in
 | Starting a project, new or existing | `/project-foundation:init-project` | Copies the templates into the project and fills them in with you. `/project-foundation:init-project resume` picks up an interrupted run |
 | Later, to check you reached your own goals | `/project-foundation:test-me` | Interviews you on `local-docs/goal.md` and judges each goal |
 | Before an interview, in any repo | `/learning-tools:interview-prep <vacancy URL, file or text>` | Briefs you on the repo, then mock-interviews you. The vacancy is optional |
+| Learning something new | `/learning-tools:teach-me <topic>` | Plans a beginner course with you, then builds one interactive HTML lesson at a time in `~/learning/`. Run it blank to resume |
 | At the end of any session | `/learning-tools:close-session [focus]` | Writes `tmp/SESSION_SUMMARY.md` so the next session can resume |
 | Before handing a ticket, plan or article to others | `/nitpicker:nitpicker <text, file, ticket ID or URL>` | Lists every decision the reader would have to guess, ranked. See `plugins/nitpicker/README.md` |
 | Turning notes or a draft into an article | `/thoughtful-writing:thoughtful-writing-editor` | Confirms your intent, plans, discusses, then writes the piece in your voice |
@@ -138,7 +151,7 @@ Typical flow for a new project:
 5. When the project is done, run `/project-foundation:test-me`, and
    `/learning-tools:interview-prep` before an interview about it.
 
-The first four skills are user-invoked only: the agent never runs them on its own.
+The learning and foundation skills are user-invoked only: the agent never runs them on its own.
 
 ## What is in `templates/`
 
@@ -180,8 +193,9 @@ setup and why each file exists.
 ├── AGENTS.md, CLAUDE.md         ← Rules for maintaining this repo (not copied)
 ├── .claude-plugin/marketplace.json ← The paula-tools marketplace (not copied)
 └── plugins/
-    ├── learning-tools/          ← Plugin: interview-prep and close-session skills (not copied)
+    ├── learning-tools/          ← Plugin: teach-me, interview-prep and close-session skills (not copied)
     │   ├── .claude-plugin/plugin.json
+    │   ├── skills/teach-me/     ← SKILL.md, LESSON.md
     │   └── skills/{interview-prep,close-session}/SKILL.md
     ├── nitpicker/               ← Plugin: nitpicker and no-loose-ends skills (not copied)
     │   ├── .claude-plugin/plugin.json
