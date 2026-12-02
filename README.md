@@ -98,6 +98,21 @@ Courses live in `~/learning/`, outside any repo, with shared styles and
 scripts in `~/learning/assets/`. `LESSON.md` in the skill specifies what
 every lesson page must hold.
 
+A sixth skill, `/learning-tools:project-case-study`
+(`plugins/learning-tools/skills/project-case-study/`), documents any of my
+repos. It reads the repo's docs, checks every claim against the code and
+config (the code wins, and mismatches are logged as known issues), counts
+things instead of estimating, and writes two self-contained HTML files to
+the gitignored `local-docs/`: `case-study.html`, a 16-section reference
+that goes from a plain-English summary to file paths in each section,
+with "Explain it in an interview" boxes, and `cheatsheet.html`, two A4
+pages with the same blocks for every project. It checks the page count by
+printing to PDF. With `--public` it also writes `case-study-public.html`,
+stripped of interview boxes, issue numbers, dates and personal details.
+The templates in its `assets/` copy the CSS of my own case study. Unlike
+the other learning skills, it also runs when I ask for a case study,
+project write-up or cheatsheet.
+
 ## Installing the plugins
 
 This repo is a Claude Code plugin marketplace named `paula-tools`, with
@@ -106,7 +121,7 @@ four plugins:
 | Plugin | Skills |
 | ------ | ------ |
 | `project-foundation` | `/project-foundation:init-project`, `/project-foundation:test-me`, and the `templates/` they use |
-| `learning-tools` | `/learning-tools:teach-me`, `/learning-tools:interview-prep`, `/learning-tools:close-session` |
+| `learning-tools` | `/learning-tools:teach-me`, `/learning-tools:interview-prep`, `/learning-tools:project-case-study`, `/learning-tools:close-session` |
 | `nitpicker` | `/nitpicker:nitpicker`, `/nitpicker:no-loose-ends` |
 | `thoughtful-writing` | `/thoughtful-writing:thoughtful-writing-editor` |
 
@@ -134,6 +149,7 @@ The repo is the only copy of these skills. Do not also keep them in
 | Starting a project, new or existing | `/project-foundation:init-project` | Copies the templates into the project and fills them in with you. `/project-foundation:init-project resume` picks up an interrupted run |
 | Later, to check you reached your own goals | `/project-foundation:test-me` | Interviews you on `local-docs/goal.md` and judges each goal |
 | Before an interview, in any repo | `/learning-tools:interview-prep <vacancy URL, file or text>` | Briefs you on the repo, then mock-interviews you. The vacancy is optional |
+| Documenting a repo, or before an interview about it | `/learning-tools:project-case-study [--public]` | Writes `local-docs/case-study.html` and a two-page `local-docs/cheatsheet.html`; `--public` adds a version fit for a project page |
 | Learning something new | `/learning-tools:teach-me <topic>` | Plans a beginner course with you, then builds one interactive HTML lesson at a time in `~/learning/`. Run it blank to resume |
 | At the end of any session | `/learning-tools:close-session [focus]` | Writes `tmp/SESSION_SUMMARY.md` so the next session can resume |
 | Before handing a ticket, plan or article to others | `/nitpicker:nitpicker <text, file, ticket ID or URL>` | Lists every decision the reader would have to guess, ranked. See `plugins/nitpicker/README.md` |
@@ -151,7 +167,7 @@ Typical flow for a new project:
 5. When the project is done, run `/project-foundation:test-me`, and
    `/learning-tools:interview-prep` before an interview about it.
 
-The learning and foundation skills are user-invoked only: the agent never runs them on its own.
+The learning and foundation skills are user-invoked only: the agent never runs them on its own. The exception is `project-case-study`, which also runs when I ask for a case study, project write-up or cheatsheet.
 
 ## What is in `templates/`
 
@@ -193,9 +209,10 @@ setup and why each file exists.
 ├── AGENTS.md, CLAUDE.md         ← Rules for maintaining this repo (not copied)
 ├── .claude-plugin/marketplace.json ← The paula-tools marketplace (not copied)
 └── plugins/
-    ├── learning-tools/          ← Plugin: teach-me, interview-prep and close-session skills (not copied)
+    ├── learning-tools/          ← Plugin: teach-me, interview-prep, project-case-study and close-session skills (not copied)
     │   ├── .claude-plugin/plugin.json
     │   ├── skills/teach-me/     ← SKILL.md, LESSON.md
+    │   ├── skills/project-case-study/ ← SKILL.md, PUBLIC.md, assets/ (HTML templates), scripts/count-pages.sh
     │   └── skills/{interview-prep,close-session}/SKILL.md
     ├── nitpicker/               ← Plugin: nitpicker and no-loose-ends skills (not copied)
     │   ├── .claude-plugin/plugin.json
