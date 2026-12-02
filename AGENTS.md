@@ -21,7 +21,8 @@ source of truth for every skill and template: nothing is kept in
 | `plugins/project-foundation/templates/` | The templates. Only their contents are copied into a project | Yes |
 | `plugins/project-foundation/templates/AGENTS.md` | Agents working in a project built from the template | Yes |
 | `plugins/project-foundation/templates/CLAUDE.md` | Pointer to the project's `AGENTS.md` | Yes |
-| `plugins/learning-tools/` | Plugin with `/interview-prep` and `/close-session` | No |
+| `plugins/learning-tools/` | Plugin with `/teach-me`, `/interview-prep` and `/close-session` | No |
+| `plugins/learning-tools/skills/teach-me/` | Teaches a topic as a course of interactive HTML lessons in `~/learning/`. `LESSON.md` specifies a lesson page | No |
 | `plugins/learning-tools/skills/interview-prep/` | Refreshes the user on any repo and mock-interviews them. Reads `local-docs/goal.md` (Learning Targets, Notes) for known weak spots and saves to `local-docs/interview-notes.md` | No |
 | `plugins/learning-tools/skills/close-session/` | Writes a hand-off `tmp/SESSION_SUMMARY.md` for any session, separate from `PROGRESS.md` | No |
 | `plugins/nitpicker/` | Plugin with `/nitpicker` and `/no-loose-ends`, with its own `README.md` and `docs/explainer.html`. Independent of the templates | No |
